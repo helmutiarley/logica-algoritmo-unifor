@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Atividade Final - Raciocínio Lógico Algorítmico</title>
+</head>
+<body>
+<script>
+
+    var n = parseInt(prompt("Informe a quantidade de alunos da turma:"));
+
+    var notas1 = new Array(n);
+    var notas2 = new Array(n);
+    var medias = new Array(n);
+
+    for (var i = 0; i < n; i++) {
+        notas1[i] = parseFloat(prompt("Nota da Avaliação 1 - Aluno " + (i + 1) + ":"));
+    }
+
+    for (var i = 0; i < n; i++) {
+        notas2[i] = parseFloat(prompt("Nota da Avaliação 2 - Aluno " + (i + 1) + ":"));
+    }
+
+    for (var i = 0; i < n; i++) {
+        medias[i] = (notas1[i] + notas2[i]) / 2;
+    }
+
+    var aprovados = 0;
+    var reprovados = 0;
+    for (var i = 0; i < n; i++) {
+        if (medias[i] > 5.0) {
+            aprovados++;
+        } else {
+            reprovados++;
+        }
+    }
+
+    var temp;
+    for (var i = 0; i < n - 1; i++) {
+        for (var j = 0; j < n - 1 - i; j++) {
+            if (medias[j] > medias[j + 1]) {
+                temp = medias[j];
+                medias[j] = medias[j + 1];
+                medias[j + 1] = temp;
+            }
+        }
+    }
+
+    document.write("<h2>===== RESULTADO DA TURMA =====</h2>");
+    document.write("<h3>Médias dos Alunos em Ordem Crescente:</h3>");
+
+    document.write("<table border='1' cellpadding='8' cellspacing='0'>");
+    document.write("<tr>");
+    document.write("<th>Posição</th>");
+    document.write("<th>Média</th>");
+    document.write("<th>Situação</th>");
+    document.write("</tr>");
+
+    for (var i = 0; i < n; i++) {
+        var situacao;
+        if (medias[i] > 5.0) {
+            situacao = "APROVADO";
+        } else {
+            situacao = "REPROVADO";
+        }
+        document.write("<tr>");
+        document.write("<td>" + (i + 1) + "°</td>");
+        document.write("<td>" + medias[i].toFixed(2) + "</td>");
+        document.write("<td>" + situacao + "</td>");
+        document.write("</tr>");
+    }
+
+    document.write("</table>");
+    document.write("<br>");
+    document.write("<p><strong>Total de alunos:</strong> " + n + "</p>");
+    document.write("<p><strong>Alunos aprovados (média &gt; 5,0):</strong> " + aprovados + "</p>");
+    document.write("<p><strong>Alunos reprovados (média &le; 5,0):</strong> " + reprovados + "</p>");
+
+</script>
+</body>
+</html>
